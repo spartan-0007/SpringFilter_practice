@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import spartan.in.FilterDemo.dto.Product;
+import spartan.in.FilterDemo.dto.ProductResponseDto;
 import spartan.in.FilterDemo.service.ProductService;
 
 @RestController
@@ -25,11 +26,14 @@ public class ProductController {
 
 
     @PostMapping
-    public ResponseEntity<String> addProduct(@RequestBody Product product){
+    public ResponseEntity<ProductResponseDto> addProduct(@RequestBody Product product){
+        ProductResponseDto responseDto=productService.addProduct(product);
+
 
 
         productService.addProduct(product);
-        return ResponseEntity.ok("DONE");
+        System.out.println("Controller called");
+        return ResponseEntity.ok(responseDto);
 
 
 

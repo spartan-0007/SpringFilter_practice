@@ -5,6 +5,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import spartan.in.FilterDemo.dto.Product;
+import spartan.in.FilterDemo.dto.ProductResponseDto;
 
 @Service
 public class ProductService {
@@ -12,14 +13,15 @@ public class ProductService {
 
 
 
-    public void addProduct(Product product) {
-        System.out.println("product added");
-        System.out.println(product.getName());
-        System.out.println(product.getId());
-        System.out.println(product.getPrice());
-        System.out.println(product.getType());
+    public ProductResponseDto addProduct(Product product) {
 
 
+        ProductResponseDto responseDto=new ProductResponseDto();
+        responseDto.setName(product.getName());
+        responseDto.setMessage("Product added Successfully");
+
+
+return responseDto;
 
     }
 }
